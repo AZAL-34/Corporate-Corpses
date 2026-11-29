@@ -12,12 +12,12 @@ public class PlayerController : MonoBehaviour
 
     private enum Direction
     {
-        UP,
         DOWN,
         LEFT,
         RIGHT
     }
 
+    public CameraController camera;
     public ConstantForce2D gravity;
     public int attackDamage;
     public int attackReach;
@@ -123,11 +123,7 @@ public class PlayerController : MonoBehaviour
     {
         if (state == State.IDLE)
         {
-            if (directionEnum == Direction.UP)
-            {
-                spriteRend.sprite = IdleUp;
-            }
-            else if (directionEnum == Direction.DOWN)
+            if (directionEnum == Direction.DOWN)
             {
                 spriteRend.sprite = IdleDown;
             }
@@ -144,11 +140,7 @@ public class PlayerController : MonoBehaviour
         }
         else if (state == State.WALK)
         {
-            if (directionEnum == Direction.UP)
-            {
-                spriteRend.sprite = WalkUp;
-            }
-            else if (directionEnum == Direction.DOWN)
+            if (directionEnum == Direction.DOWN)
             {
                 spriteRend.sprite = WalkDown;
             }
@@ -165,11 +157,7 @@ public class PlayerController : MonoBehaviour
         }
         else if (state == State.HURT)
         {
-            if (directionEnum == Direction.UP)
-            {
-                spriteRend.sprite = HurtUp;
-            }
-            else if (directionEnum == Direction.DOWN)
+            if (directionEnum == Direction.DOWN)
             {
                 spriteRend.sprite = HurtDown;
             }
@@ -186,11 +174,7 @@ public class PlayerController : MonoBehaviour
         }
         else if (state == State.STUN)
         {
-            if (directionEnum == Direction.UP)
-            {
-                spriteRend.sprite = StunUp;
-            }
-            else if (directionEnum == Direction.DOWN)
+            if (directionEnum == Direction.DOWN)
             {
                 spriteRend.sprite = StunDown;
             }
@@ -228,5 +212,19 @@ public class PlayerController : MonoBehaviour
         GetInput();
         UpdateSprite();
         Move();
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("Camera Trigger"))
+        {
+            CameraTrigger trigger = other.gameObject.GetComponent<CameraTrigger>();
+            camera.locked = true;
+            camera.lockpoint = trigger.lockpoint;
+        }
+        else if (other.gameObject.CompareTag("Camera Unlock"))
+        {
+            camera.locked = false;
+        }
     }
 }

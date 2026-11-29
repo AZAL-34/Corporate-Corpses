@@ -4,7 +4,7 @@ public class CameraController : MonoBehaviour
 {
     public bool locked;
     public GameObject player;
-    public Vector3 lockPosition;
+    public Transform lockpoint;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -16,7 +16,7 @@ public class CameraController : MonoBehaviour
     {
         if (locked)
         {
-            transform.position = lockPosition;
+            transform.position = lockpoint.position;
         }
         else
         {
