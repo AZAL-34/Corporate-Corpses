@@ -6,11 +6,12 @@ TagManager:
   tags:
   - Camera Trigger
   - Camera Unlock
+  - Sword
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Player
   - Water
   - UI
   - 
