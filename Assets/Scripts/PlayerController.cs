@@ -21,6 +21,8 @@ public class PlayerController : MonoBehaviour
     public ConstantForce2D gravity;
     public Direction directionEnum;
     public GameObject swordPrefab;
+    public float attackDelay;
+    public float attackTime;
     public int attackDamage;
     public int attackReach;
     public int maxHealth;
@@ -90,10 +92,6 @@ public class PlayerController : MonoBehaviour
                 direction += Vector2.right;
                 directionEnum = Direction.RIGHT;
             }
-        }
-        if (Input.GetKeyDown(KeyCode.Mouse1))
-        {
-            Attack();
         }
         if (Input.GetKeyUp(KeyCode.W))
         {
@@ -210,6 +208,7 @@ public class PlayerController : MonoBehaviour
     {
         spriteRend = GetComponent<SpriteRenderer>();
         state = State.IDLE;
+        attackTime = 0;
         direction = Vector2.zero;
         directionEnum = Direction.DOWN;
         gravity = GetComponent<ConstantForce2D>();
@@ -222,6 +221,12 @@ public class PlayerController : MonoBehaviour
         GetInput();
         UpdateSprite();
         Move();
+        attackTime += Time.deltaTime;
+        if (attackTime >= attackDelay)
+        {
+            Attack();
+            attackTime = 0;
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
