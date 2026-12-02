@@ -422343,6 +422343,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   camera: {fileID: 1021472133}
   gravity: {fileID: 2033955164}
+  directionEnum: 0
+  swordPrefab: {fileID: 188592795531833912, guid: de22d7a13117f004392dbe6d934b55eb, type: 3}
   attackDamage: 0
   attackReach: 0
   maxHealth: 0
@@ -422363,6 +422365,7 @@ MonoBehaviour:
   StunDown: {fileID: 0}
   StunLeft: {fileID: 0}
   StunRight: {fileID: 0}
+  direction: {x: 0, y: 0}
 --- !u!61 &2033955162
 BoxCollider2D:
   m_ObjectHideFlags: 0

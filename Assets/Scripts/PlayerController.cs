@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
         STUN
     }
 
-    private enum Direction
+    public enum Direction
     {
         DOWN,
         LEFT,
@@ -19,6 +19,8 @@ public class PlayerController : MonoBehaviour
 
     public CameraController camera;
     public ConstantForce2D gravity;
+    public Direction directionEnum;
+    public GameObject swordPrefab;
     public int attackDamage;
     public int attackReach;
     public int maxHealth;
@@ -39,13 +41,17 @@ public class PlayerController : MonoBehaviour
     public Sprite StunDown;
     public Sprite StunLeft;
     public Sprite StunRight;
+    public Vector2 direction;
 
     private int currentHealth;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRend;
     private State state;
-    private Vector2 direction;
-    private Direction directionEnum;
+
+    void Attack()
+    {
+        Instantiate(swordPrefab, transform);
+    }
 
     void GetInput()
     {
@@ -84,6 +90,10 @@ public class PlayerController : MonoBehaviour
                 direction += Vector2.right;
                 directionEnum = Direction.RIGHT;
             }
+        }
+        if (Input.GetKeyDown(KeyCode.Mouse1))
+        {
+            Attack();
         }
         if (Input.GetKeyUp(KeyCode.W))
         {
