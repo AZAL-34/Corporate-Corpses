@@ -8,9 +8,11 @@ public class BasicEnemyController : MonoBehaviour
     public int maxHealth;
 
     private AudioSource audioSource;
-
+    private bool flipped;
     private int attackDelay;
     private float attackTimer;
+    private float flipDelay;
+    private float flipTimer;
 
     private void FireProjectile()
     {
@@ -23,6 +25,9 @@ public class BasicEnemyController : MonoBehaviour
         health = maxHealth;
         attackDelay = Random.Range(1, 4);
         attackTimer = 0f;
+        flipDelay = 0.5f;
+        flipTimer = 0f;
+        flipped = false;
         audioSource = GetComponent<AudioSource>();
     }
 
@@ -34,6 +39,14 @@ public class BasicEnemyController : MonoBehaviour
             FireProjectile();
             attackTimer = 0f;
             attackDelay = Random.Range(1, 4);
+        }
+
+        flipTimer += Time.deltaTime;
+        if (flipTimer >= flipDelay)
+        {
+            flipped = !flipped;
+            GetComponent<SpriteRenderer>().flipX = flipped;
+            flipTimer = 0f;
         }
         if (health == 0)
         {
