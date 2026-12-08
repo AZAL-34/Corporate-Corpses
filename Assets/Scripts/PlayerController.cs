@@ -45,6 +45,7 @@ public class PlayerController : MonoBehaviour
     public Sprite StunRight;
     public Vector2 direction;
 
+    private AudioSource audioSource;
     private int currentHealth;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRend;
@@ -53,6 +54,7 @@ public class PlayerController : MonoBehaviour
     void Attack()
     {
         Instantiate(swordPrefab, transform);
+        audioSource.Play();
     }
 
     void GetInput()
@@ -206,6 +208,7 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
+        audioSource = GetComponent<AudioSource>();
         spriteRend = GetComponent<SpriteRenderer>();
         state = State.IDLE;
         attackTime = 0;

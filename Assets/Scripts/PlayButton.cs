@@ -20,7 +20,7 @@ public class PlayButton : MonoBehaviour
         if (menuScript.mouseInPlayButton)
         {
             GetComponent<AudioSource>().Play();
-            SceneManager.LoadScene("Floor1");
+            SceneManager.LoadScene("Main");
         }
     }
 }
