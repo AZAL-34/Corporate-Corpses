@@ -20,7 +20,7 @@ public class CameraController : MonoBehaviour
         }
         else
         {
-            transform.position = player.transform.position + new Vector3(0, 0, -10);
+            transform.position = player.transform.position + new Vector3(0f, 0f, -10f) + (player.transform.up * 4.5f);
         }
         transform.rotation = player.transform.rotation;
     }
