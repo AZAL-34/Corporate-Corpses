@@ -7,6 +7,8 @@ TagManager:
   - Camera Trigger
   - Camera Unlock
   - Sword
+  - Enemy
+  - Support Enemy
   layers:
   - Default
   - TransparentFX
