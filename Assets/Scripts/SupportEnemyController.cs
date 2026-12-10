@@ -31,6 +31,7 @@ public class SupportEnemyController : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Sword"))
         {
+            collision.gameObject.GetComponent<AudioSource>().Play();
             health -= player.attackDamage;
         }
     }
