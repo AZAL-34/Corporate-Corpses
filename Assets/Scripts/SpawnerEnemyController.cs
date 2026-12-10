@@ -1,0 +1,56 @@
+using UnityEngine;
+
+public class SpawnerEnemyController : MonoBehaviour
+{
+    public GameObject summon;
+    public PlayerController player;
+    public int health;
+    public int maxHealth;
+
+    private AudioSource audioSource;
+    private int summonDelay;
+    private float summonTimer;
+
+    private void Summon()
+    {
+        Vector3 startPos = transform.position;
+        int randX = Random.Range(-4, 4);
+        int randY = Random.Range(-4, 4);
+        transform.position = new Vector3(randX, randY, 0f);
+        Instantiate(summon, transform);
+        transform.position = startPos;
+    }
+
+    void Start()
+    {
+        player = FindAnyObjectByType<PlayerController>();
+        health = maxHealth;
+        summonDelay = Random.Range(1, 4);
+        summonTimer = 0f;
+        audioSource = GetComponent<AudioSource>();
+    }
+
+    void Update()
+    {
+        summonTimer += Time.deltaTime;
+        if (summonTimer >= summonDelay)
+        {
+            Summon();
+            summonTimer = 0f;
+            summonDelay = Random.Range(1, 4);
+        }
+        if (health == 0)
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Sword"))
+        {
+            collision.gameObject.GetComponent<AudioSource>().Play();
+            health -= player.attackDamage;
+        }
+    }
+}
