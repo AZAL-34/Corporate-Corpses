@@ -6,6 +6,10 @@ public class SpawnerEnemyController : MonoBehaviour
     public PlayerController player;
     public int health;
     public int maxHealth;
+    public int minXSpawn;
+    public int maxXSpawn;
+    public int minYSpawn;
+    public int maxYSpawn;
 
     private AudioSource audioSource;
     private int summonDelay;
@@ -14,8 +18,8 @@ public class SpawnerEnemyController : MonoBehaviour
     private void Summon()
     {
         Vector3 startPos = transform.position;
-        int randX = Random.Range(-4, 4);
-        int randY = Random.Range(-4, 4);
+        int randX = Random.Range(minXSpawn, maxXSpawn);
+        int randY = Random.Range(minYSpawn, maxYSpawn);
         transform.position += new Vector3(randX, randY, 0);
         Instantiate(summon, transform);
         transform.DetachChildren();

@@ -156,3 +156,7 @@ MonoBehaviour:
   player: {fileID: 0}
   health: 0
   maxHealth: 5
+  minXSpawn: 1
+  maxXSpawn: 9
+  minYSpawn: 1
+  maxYSpawn: 8
