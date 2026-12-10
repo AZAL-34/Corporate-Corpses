@@ -20,7 +20,7 @@ public class SpawnerEnemyController : MonoBehaviour
         Vector3 startPos = transform.position;
         int randX = Random.Range(minXSpawn, maxXSpawn);
         int randY = Random.Range(minYSpawn, maxYSpawn);
-        transform.position += new Vector3(randX, randY, 0);
+        transform.position = new Vector3(randX, randY, 0);
         Instantiate(summon, transform);
         transform.DetachChildren();
         transform.position = startPos;
