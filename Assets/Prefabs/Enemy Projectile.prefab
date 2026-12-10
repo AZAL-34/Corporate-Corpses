@@ -107,6 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 372e392d967b3b94bac3fcdb80c2288e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  timeLimit: 1
 --- !u!61 &-8471868079645285719
 BoxCollider2D:
   m_ObjectHideFlags: 0

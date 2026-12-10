@@ -7,6 +7,8 @@ public class EnemyProjectile : MonoBehaviour
     private PlayerController playerController;
     private Rigidbody2D rb;
 
+    public int timeLimit;
+
     void Start()
     {
         timeAlive = 0f;
@@ -21,7 +23,7 @@ public class EnemyProjectile : MonoBehaviour
     {
         timeAlive += Time.deltaTime;
         transform.rotation = new Quaternion(0, 0, 0, 0);
-        if (timeAlive >= 1)
+        if (timeAlive >= timeLimit)
         {
             Destroy(gameObject);
         }
