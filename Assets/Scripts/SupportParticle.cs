@@ -28,11 +28,16 @@ public class SupportParticle : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log("it's colliding");
         if (collision.gameObject == target)
         {
-            Debug.Log("it's doing the if statement");
-            target.GetComponent<BasicEnemyController>().health = target.GetComponent<BasicEnemyController>().maxHealth + 1;
+            if (target.GetComponent<BasicEnemyController>() != null)
+            {
+                target.GetComponent<BasicEnemyController>().health = target.GetComponent<BasicEnemyController>().maxHealth + 1;
+            }
+            else if (target.GetComponent<SpawnerEnemyController>() != null)
+            {
+                target.GetComponent<SpawnerEnemyController>().health = target.GetComponent<SpawnerEnemyController>().maxHealth + 1;
+            }
             Destroy(gameObject);
         }
     }
