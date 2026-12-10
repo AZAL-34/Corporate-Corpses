@@ -16,8 +16,9 @@ public class SpawnerEnemyController : MonoBehaviour
         Vector3 startPos = transform.position;
         int randX = Random.Range(-4, 4);
         int randY = Random.Range(-4, 4);
-        transform.position = new Vector3(randX, randY, 0f);
+        transform.position += new Vector3(randX, randY, 0);
         Instantiate(summon, transform);
+        transform.DetachChildren();
         transform.position = startPos;
     }
 
@@ -37,7 +38,7 @@ public class SpawnerEnemyController : MonoBehaviour
         {
             Summon();
             summonTimer = 0f;
-            summonDelay = Random.Range(1, 4);
+            summonDelay = Random.Range(3, 5);
         }
         if (health == 0)
         {

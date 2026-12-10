@@ -54,6 +54,7 @@ public class PlayerController : MonoBehaviour
     void Attack()
     {
         Instantiate(swordPrefab, transform);
+        transform.DetachChildren();
         audioSource.Play();
     }
 
