@@ -34,9 +34,9 @@ public class SupportParticle : MonoBehaviour
             {
                 target.GetComponent<BasicEnemyController>().health = target.GetComponent<BasicEnemyController>().maxHealth + 1;
             }
-            else if (target.GetComponent<SpawnerEnemyController>() != null)
+            else if (target.GetComponent<MinibossController>() != null)
             {
-                target.GetComponent<SpawnerEnemyController>().health = target.GetComponent<SpawnerEnemyController>().maxHealth + 1;
+                target.GetComponent<MinibossController>().health = target.GetComponent<MinibossController>().maxHealth + 1;
             }
             Destroy(gameObject);
         }

@@ -9,6 +9,7 @@ TagManager:
   - Sword
   - Enemy
   - Support Enemy
+  - Spawner Enemy
   layers:
   - Default
   - TransparentFX

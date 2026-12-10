@@ -12,9 +12,9 @@ GameObject:
   - component: {fileID: 1785420216992992094}
   - component: {fileID: 3375984978973029523}
   - component: {fileID: 4497785101560732368}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spawner Enemy
-  m_TagString: Enemy
+  m_TagString: Spawner Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
