@@ -22,7 +22,7 @@ public class SupportParticle : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        rb.AddForce(transform.forward * 30);
+        transform.Translate(transform.forward * 30 * Time.deltaTime);
         transform.rotation = new Quaternion(0f, 0f, 0f, 0f);
     }
 
