@@ -44,24 +44,24 @@ public class PlayerController : MonoBehaviour
     private SpriteRenderer spriteRend;
     private State state;
 
-    void TakeDamage()
+    public void TakeDamage()
     {
         currentHealth--;
     }
 
-    void UpgradeHealth()
+    public void UpgradeHealth()
     {
         maxHealth++;
         currentHealth = maxHealth;
     }
 
-    void UpgradeAttackDamage()
+    public void UpgradeAttackDamage()
     {
         attackDamage++;
         currentHealth = maxHealth;
     }
 
-    void UpgradeAttackSpeed()
+    public void UpgradeAttackSpeed()
     {
         attackDelay -= 0.1f;
         currentHealth = maxHealth;
