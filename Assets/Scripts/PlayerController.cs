@@ -27,22 +27,15 @@ public class PlayerController : MonoBehaviour
     public int attackReach;
     public int maxHealth;
     public int moveSpeed;
-    public Sprite IdleUp;
     public Sprite IdleDown;
     public Sprite IdleLeft;
     public Sprite IdleRight;
-    public Sprite WalkUp;
     public Sprite WalkDown;
     public Sprite WalkLeft;
     public Sprite WalkRight;
-    public Sprite HurtUp;
     public Sprite HurtDown;
     public Sprite HurtLeft;
     public Sprite HurtRight;
-    public Sprite StunUp;
-    public Sprite StunDown;
-    public Sprite StunLeft;
-    public Sprite StunRight;
     public Vector2 direction;
 
     private AudioSource audioSource;
@@ -50,6 +43,29 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private SpriteRenderer spriteRend;
     private State state;
+
+    void TakeDamage()
+    {
+        currentHealth--;
+    }
+
+    void UpgradeHealth()
+    {
+        maxHealth++;
+        currentHealth = maxHealth;
+    }
+
+    void UpgradeAttackDamage()
+    {
+        attackDamage++;
+        currentHealth = maxHealth;
+    }
+
+    void UpgradeAttackSpeed()
+    {
+        attackDelay -= 0.1f;
+        currentHealth = maxHealth;
+    }
 
     void Attack()
     {
