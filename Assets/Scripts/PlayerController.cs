@@ -6,8 +6,7 @@ public class PlayerController : MonoBehaviour
     {
         IDLE,
         WALK,
-        HURT,
-        STUN
+        HURT
     }
 
     public enum Direction
@@ -27,29 +26,52 @@ public class PlayerController : MonoBehaviour
     public int attackReach;
     public int maxHealth;
     public int moveSpeed;
-    public Sprite IdleUp;
     public Sprite IdleDown;
     public Sprite IdleLeft;
     public Sprite IdleRight;
-    public Sprite WalkUp;
     public Sprite WalkDown;
     public Sprite WalkLeft;
     public Sprite WalkRight;
-    public Sprite HurtUp;
     public Sprite HurtDown;
     public Sprite HurtLeft;
     public Sprite HurtRight;
-    public Sprite StunUp;
-    public Sprite StunDown;
-    public Sprite StunLeft;
-    public Sprite StunRight;
     public Vector2 direction;
 
     private AudioSource audioSource;
+    private float hurtTimer;
+    private float hurtTime = 0.5f;
     private int currentHealth;
     private Rigidbody2D rb;
     private SpriteRenderer spriteRend;
     private State state;
+
+    public void TakeDamage()
+    {
+        if (state != State.HURT)
+        {
+            currentHealth--;
+            state = State.HURT;
+            hurtTimer = 0f;
+        }
+    }
+
+    public void UpgradeHealth()
+    {
+        maxHealth++;
+        currentHealth = maxHealth;
+    }
+
+    public void UpgradeAttackDamage()
+    {
+        attackDamage++;
+        currentHealth = maxHealth;
+    }
+
+    public void UpgradeAttackSpeed()
+    {
+        attackDelay -= 0.1f;
+        currentHealth = maxHealth;
+    }
 
     void Attack()
     {
@@ -62,7 +84,7 @@ public class PlayerController : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.W))
         {
-            if (state != State.HURT && state != State.STUN)
+            if (state != State.HURT)
             {
                 gravity.force = Vector2.zero;
                 transform.Rotate(new Vector3(0, 0, 100) * Time.deltaTime);
@@ -71,7 +93,7 @@ public class PlayerController : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.A))
         {
-            if (state != State.HURT && state != State.STUN)
+            if (state != State.HURT)
             {
                 state = State.WALK;
                 direction += Vector2.left;
@@ -80,7 +102,7 @@ public class PlayerController : MonoBehaviour
         }
         if (Input.GetKey(KeyCode.S))
         {
-            if (state != State.HURT && state != State.STUN)
+            if (state != State.HURT)
             {
                 gravity.force = Vector2.zero;
                 transform.Rotate(new Vector3(0, 0, -100) * Time.deltaTime);
@@ -89,7 +111,7 @@ public class PlayerController : MonoBehaviour
         }
         if (Input.GetKeyDown(KeyCode.D))
         {
-            if (state != State.HURT && state != State.STUN)
+            if (state != State.HURT)
             {
                 state = State.WALK;
                 direction += Vector2.right;
@@ -98,33 +120,33 @@ public class PlayerController : MonoBehaviour
         }
         if (Input.GetKeyUp(KeyCode.W))
         {
-            if (state != State.HURT && state != State.STUN)
+            if (state == State.WALK)
             {
                 gravity.force = -transform.up * 9.8f;
             }
         }
         if (Input.GetKeyUp(KeyCode.A))
         {
-            if (state != State.HURT && state != State.STUN)
+            if (state == State.WALK)
             {
                 direction -= Vector2.left;
             }
         }
         if (Input.GetKeyUp(KeyCode.S))
         {
-            if (state != State.HURT && state != State.STUN)
+            if (state == State.WALK)
             {
                 gravity.force = -transform.up * 9.8f;
             }
         }
         if (Input.GetKeyUp(KeyCode.D))
         {
-            if (state != State.HURT && state != State.STUN)
+            if (state == State.WALK)
             {
                 direction -= Vector2.right;
             }
         }
-        if (direction == Vector2.zero)
+        if (direction == Vector2.zero && state == State.WALK)
         {
             state = State.IDLE;
         }
@@ -183,33 +205,20 @@ public class PlayerController : MonoBehaviour
                 spriteRend.flipX = false;
             }
         }
-        else if (state == State.STUN)
-        {
-            if (directionEnum == Direction.DOWN)
-            {
-                spriteRend.sprite = StunDown;
-            }
-            else if (directionEnum == Direction.LEFT)
-            {
-                spriteRend.sprite = StunLeft;
-                spriteRend.flipX = true;
-            }
-            else if (directionEnum == Direction.RIGHT)
-            {
-                spriteRend.sprite = StunRight;
-                spriteRend.flipX = false;
-            }
-        }
     }
 
     void Move()
     {
-        transform.Translate(direction * moveSpeed * Time.deltaTime);
+        if (state != State.HURT)
+        {
+            transform.Translate(direction * moveSpeed * Time.deltaTime);
+        }
     }
 
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
+        currentHealth = maxHealth;
         spriteRend = GetComponent<SpriteRenderer>();
         state = State.IDLE;
         attackTime = 0;
@@ -221,6 +230,8 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        Debug.Log(hurtTimer);
+        Debug.Log(currentHealth);
         gravity.force = -(transform.up * 9.8f);
         GetInput();
         UpdateSprite();
@@ -230,6 +241,22 @@ public class PlayerController : MonoBehaviour
         {
             Attack();
             attackTime = 0;
+        }
+        if (state == State.HURT)
+        {
+            hurtTimer += Time.deltaTime;
+            if (hurtTimer >= hurtTime)
+            {
+                state = State.IDLE;
+                hurtTimer = 0f;
+                direction = Vector2.zero;
+                rb.linearVelocity = Vector2.zero;
+                rb.angularVelocity = 0;
+            }
+        }
+        if (currentHealth == 0)
+        {
+            Destroy(gameObject);
         }
     }
 

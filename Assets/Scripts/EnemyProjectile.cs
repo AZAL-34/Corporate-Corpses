@@ -31,7 +31,7 @@ public class EnemyProjectile : MonoBehaviour
     {
         if (collision.gameObject == player)
         {
-            Destroy(player);
+            playerController.TakeDamage();
         }
     }
 }
