@@ -422516,24 +422516,17 @@ MonoBehaviour:
   attackTime: 0
   attackDamage: 1
   attackReach: 0
-  maxHealth: 0
+  maxHealth: 3
   moveSpeed: 5
-  IdleUp: {fileID: -8446698088683125796, guid: aaf17fbff8bcb5b41bff35b2e8a7f82e, type: 3}
   IdleDown: {fileID: 1732616325641517799, guid: b94da272ce55e534f8cf1438345682b2, type: 3}
   IdleLeft: {fileID: 3896775989861180189, guid: eeabbf2fff79fd445942bb0ec69380a7, type: 3}
   IdleRight: {fileID: 3896775989861180189, guid: eeabbf2fff79fd445942bb0ec69380a7, type: 3}
-  WalkUp: {fileID: 4144344489517288787, guid: e7c0b665f8af07a4a91c933bb89e852f, type: 3}
   WalkDown: {fileID: 765323988428138207, guid: 81aae58b1f8b05a419075dca20a6afea, type: 3}
   WalkLeft: {fileID: 646995349132337279, guid: d33c6c948d11b2f43bd7fc6c43ca7c1d, type: 3}
   WalkRight: {fileID: 646995349132337279, guid: d33c6c948d11b2f43bd7fc6c43ca7c1d, type: 3}
-  HurtUp: {fileID: -5811685185622678766, guid: c3e428ceae91d0b419866c059f4692f2, type: 3}
   HurtDown: {fileID: 606091843943698307, guid: 960c28dce3a62f2418f69ea1615e5e82, type: 3}
   HurtLeft: {fileID: -8828298927613045126, guid: 3748fcd6df704b744aaf101f7fb811a5, type: 3}
   HurtRight: {fileID: -8828298927613045126, guid: 3748fcd6df704b744aaf101f7fb811a5, type: 3}
-  StunUp: {fileID: 0}
-  StunDown: {fileID: 0}
-  StunLeft: {fileID: 0}
-  StunRight: {fileID: 0}
   direction: {x: 0, y: 0}
 --- !u!61 &2033955162
 BoxCollider2D:
@@ -422593,7 +422586,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 0.875
+  m_Mass: 0.5
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_GravityScale: 0
