@@ -639,6 +639,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1864918197}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &292849751 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7489600165656990569, guid: 22b5ab951e151c54c914eb903915293b, type: 3}
+  m_PrefabInstance: {fileID: 1259969554}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &293716930
 GameObject:
   m_ObjectHideFlags: 0
@@ -420253,7 +420258,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1655501481}
     m_Modifications:
     - target: {fileID: 6227253815473182336, guid: 22b5ab951e151c54c914eb903915293b, type: 3}
       propertyPath: m_Name
@@ -420261,11 +420266,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7489600165656990569, guid: 22b5ab951e151c54c914eb903915293b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4
+      value: -10.25898
       objectReference: {fileID: 0}
     - target: {fileID: 7489600165656990569, guid: 22b5ab951e151c54c914eb903915293b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4
+      value: 4.68093
       objectReference: {fileID: 0}
     - target: {fileID: 7489600165656990569, guid: 22b5ab951e151c54c914eb903915293b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -420277,15 +420282,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7489600165656990569, guid: 22b5ab951e151c54c914eb903915293b, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7489600165656990569, guid: 22b5ab951e151c54c914eb903915293b, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7489600165656990569, guid: 22b5ab951e151c54c914eb903915293b, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 7489600165656990569, guid: 22b5ab951e151c54c914eb903915293b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -421366,6 +421371,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 292849751}
   - {fileID: 785936310}
   - {fileID: 565824957}
   m_Father: {fileID: 0}
@@ -423199,4 +423205,3 @@ SceneRoots:
   - {fileID: 892404052}
   - {fileID: 1373478293}
   - {fileID: 1446405586}
-  - {fileID: 1259969554}
