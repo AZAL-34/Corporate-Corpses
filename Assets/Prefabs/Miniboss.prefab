@@ -11,9 +11,10 @@ GameObject:
   - component: {fileID: 3742274811516655036}
   - component: {fileID: 3045704833109629015}
   - component: {fileID: -6854038365196659203}
+  - component: {fileID: 7432518875479182380}
   m_Layer: 0
   m_Name: Miniboss
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -139,3 +140,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2, y: 4}
   m_EdgeRadius: 0
+--- !u!114 &7432518875479182380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4683281740115872668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa36e64f8fce10b438d97182ff805f26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasicEnemyController
+  projectile: {fileID: 5003691063655723493, guid: d33de3373a7720546827c3521545b659, type: 3}
+  player: {fileID: 0}
+  health: 0
+  maxHealth: 20
