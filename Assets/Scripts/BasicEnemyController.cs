@@ -48,7 +48,7 @@ public class BasicEnemyController : MonoBehaviour
             GetComponent<SpriteRenderer>().flipX = flipped;
             flipTimer = 0f;
         }
-        if (health == 0)
+        if (health <= 0)
         {
             Destroy(gameObject);
         }

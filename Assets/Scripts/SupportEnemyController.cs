@@ -21,7 +21,7 @@ public class SupportEnemyController : MonoBehaviour
         {
             Instantiate(particle, transform);
         }
-        if (health == 0)
+        if (health <= 0)
         {
             Destroy(gameObject);
         }

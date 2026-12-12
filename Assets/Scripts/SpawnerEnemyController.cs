@@ -44,7 +44,7 @@ public class SpawnerEnemyController : MonoBehaviour
             summonTimer = 0f;
             summonDelay = Random.Range(3, 5);
         }
-        if (health == 0)
+        if (health <= 0)
         {
             Destroy(gameObject);
         }
