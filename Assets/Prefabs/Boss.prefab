@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 7577326246740545067}
   - component: {fileID: 3052847385711330053}
-  - component: {fileID: 7195882241213936899}
   - component: {fileID: 2604659934294750723}
   - component: {fileID: 309319063611596971}
+  - component: {fileID: 2261086011766424279}
   m_Layer: 6
   m_Name: Boss
   m_TagString: Enemy
@@ -95,22 +95,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &7195882241213936899
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5510807191258434057}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0828eeec82213f74b836c58eb4979630, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  projectile: {fileID: 5003691063655723493, guid: 38b586611c75cf14181d728322b06f25, type: 3}
-  player: {fileID: 0}
-  health: 0
-  maxHealth: 100
 --- !u!61 &2604659934294750723
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -254,3 +238,19 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2261086011766424279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5510807191258434057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa36e64f8fce10b438d97182ff805f26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BasicEnemyController
+  projectile: {fileID: 5003691063655723493, guid: 38b586611c75cf14181d728322b06f25, type: 3}
+  player: {fileID: 0}
+  health: 0
+  maxHealth: 100
