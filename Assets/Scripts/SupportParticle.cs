@@ -4,11 +4,20 @@ public class SupportParticle : MonoBehaviour
 {
     public GameObject target;
 
+    private SupportEnemyController parent;
     private Rigidbody2D rb;
 
     void Start()
     {
-        target = GameObject.FindWithTag("Enemy");
+        parent = GetComponentInParent<SupportEnemyController>();
+        if (parent.target == null)
+        {
+            target = GameObject.FindWithTag(parent.targetTag);
+        }
+        else
+        {
+            target = parent.target;
+        }
         rb = GetComponent<Rigidbody2D>();
     }
 
@@ -32,11 +41,11 @@ public class SupportParticle : MonoBehaviour
         {
             if (target.GetComponent<BasicEnemyController>() != null)
             {
-                target.GetComponent<BasicEnemyController>().health = target.GetComponent<BasicEnemyController>().maxHealth + 1;
+                target.GetComponent<BasicEnemyController>().invincible = true;
             }
             else if (target.GetComponent<SpawnerEnemyController>() != null)
             {
-                target.GetComponent<SpawnerEnemyController>().health = target.GetComponent<SpawnerEnemyController>().maxHealth + 1;
+                target.GetComponent<SpawnerEnemyController>().invincible = true;
             }
             Destroy(gameObject);
         }

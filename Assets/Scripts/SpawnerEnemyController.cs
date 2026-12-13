@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class SpawnerEnemyController : MonoBehaviour
 {
+    public bool invincible;
     public GameObject summon;
     public PlayerController player;
     public int health;
@@ -52,7 +53,7 @@ public class SpawnerEnemyController : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Sword"))
+        if (collision.gameObject.CompareTag("Sword") && !invincible)
         {
             collision.gameObject.GetComponent<AudioSource>().Play();
             health -= player.attackDamage;
