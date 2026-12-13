@@ -23,6 +23,10 @@ public class SupportEnemyController : MonoBehaviour
 
     void Update()
     {
+        if (target == null)
+        {
+            target = GameObject.FindWithTag(targetTag);
+        }
         if (target != null)
         {
             Instantiate(particle, transform);

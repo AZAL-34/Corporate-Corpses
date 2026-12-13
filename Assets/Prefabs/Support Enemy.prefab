@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8697342601375062285}
   m_Layer: 0
   m_Name: Support Enemy
-  m_TagString: Enemy
+  m_TagString: Support Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -152,6 +152,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4033644d971ef7347a1f9323ea6e258c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  invincible: 0
   particle: {fileID: 5301623236670856811, guid: 0ef80abe9c82b9143b18f6949e82a436, type: 3}
+  target: {fileID: 0}
   health: 0
   maxHealth: 3
+  targetTag: Enemy
