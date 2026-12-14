@@ -194,7 +194,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8701369830670998230, guid: 247e787cfe9d9584aaab782292bbd73b, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -365651,7 +365651,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8701369830670998230, guid: 247e787cfe9d9584aaab782292bbd73b, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -366297,7 +366297,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5510807191258434057, guid: 8c8ba7c2eca82db4ba17d0eaf71238b5, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5510807191258434057, guid: 8c8ba7c2eca82db4ba17d0eaf71238b5, type: 3}
       propertyPath: m_TagString
@@ -421659,7 +421659,7 @@ PrefabInstance:
       objectReference: {fileID: 4817350399041135751, guid: ccbbb9c296708d74e98b09565113da30, type: 3}
     - target: {fileID: 4497785101560732368, guid: 247e787cfe9d9584aaab782292bbd73b, type: 3}
       propertyPath: maxXSpawn
-      value: 46
+      value: 44
       objectReference: {fileID: 0}
     - target: {fileID: 4497785101560732368, guid: 247e787cfe9d9584aaab782292bbd73b, type: 3}
       propertyPath: maxYSpawn
@@ -421667,7 +421667,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4497785101560732368, guid: 247e787cfe9d9584aaab782292bbd73b, type: 3}
       propertyPath: minXSpawn
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4497785101560732368, guid: 247e787cfe9d9584aaab782292bbd73b, type: 3}
       propertyPath: minYSpawn
@@ -421719,7 +421719,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8701369830670998230, guid: 247e787cfe9d9584aaab782292bbd73b, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -425745,7 +425745,7 @@ Transform:
   m_GameObject: {fileID: 2033955158}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: -4.5, z: -0.1}
+  m_LocalPosition: {x: 42.2, y: -29.8, z: -0.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -425831,7 +425831,7 @@ MonoBehaviour:
   attackTime: 0
   attackDamage: 1
   attackReach: 0
-  maxHealth: 3
+  maxHealth: 2147483647
   moveSpeed: 5
   IdleDown: {fileID: 1732616325641517799, guid: b94da272ce55e534f8cf1438345682b2, type: 3}
   IdleLeft: {fileID: 3896775989861180189, guid: eeabbf2fff79fd445942bb0ec69380a7, type: 3}
