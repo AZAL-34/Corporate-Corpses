@@ -27,6 +27,7 @@ public class SpawnerEnemyController : MonoBehaviour
         {
             transform.GetChild(i).gameObject.transform.SetParent(transform.parent);
         }
+        transform.position = startPos;
     }
 
     void Start()
