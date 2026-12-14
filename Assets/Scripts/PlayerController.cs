@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerController : MonoBehaviour
 {
@@ -256,7 +257,7 @@ public class PlayerController : MonoBehaviour
         }
         if (currentHealth == 0)
         {
-            Destroy(gameObject);
+            SceneManager.LoadScene("LoseScreen");
         }
     }
 
