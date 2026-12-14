@@ -194,7 +194,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8701369830670998230, guid: 247e787cfe9d9584aaab782292bbd73b, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -365651,7 +365651,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8701369830670998230, guid: 247e787cfe9d9584aaab782292bbd73b, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -366297,7 +366297,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5510807191258434057, guid: 8c8ba7c2eca82db4ba17d0eaf71238b5, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5510807191258434057, guid: 8c8ba7c2eca82db4ba17d0eaf71238b5, type: 3}
       propertyPath: m_TagString
@@ -421719,7 +421719,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8701369830670998230, guid: 247e787cfe9d9584aaab782292bbd73b, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -425745,7 +425745,7 @@ Transform:
   m_GameObject: {fileID: 2033955158}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 42.2, y: -29.8, z: -0.1}
+  m_LocalPosition: {x: -0.22, y: -3.59, z: -0.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -425831,7 +425831,7 @@ MonoBehaviour:
   attackTime: 0
   attackDamage: 1
   attackReach: 0
-  maxHealth: 2147483647
+  maxHealth: 3
   moveSpeed: 5
   IdleDown: {fileID: 1732616325641517799, guid: b94da272ce55e534f8cf1438345682b2, type: 3}
   IdleLeft: {fileID: 3896775989861180189, guid: eeabbf2fff79fd445942bb0ec69380a7, type: 3}
@@ -426529,6 +426529,18 @@ PrefabInstance:
     - target: {fileID: 5919312147959282654, guid: a29e224ffceb0784bb11b1d038b0f470, type: 3}
       propertyPath: m_Name
       value: Spawn Trigger
+      objectReference: {fileID: 0}
+    - target: {fileID: 6603616060616811491, guid: a29e224ffceb0784bb11b1d038b0f470, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6895136014930900620, guid: a29e224ffceb0784bb11b1d038b0f470, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7483204944830333013, guid: a29e224ffceb0784bb11b1d038b0f470, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
