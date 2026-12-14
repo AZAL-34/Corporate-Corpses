@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class SupportEnemyController : MonoBehaviour
 {
-    public bool invincible;
     public GameObject particle;
     public GameObject target;
     public int health;
@@ -47,7 +46,7 @@ public class SupportEnemyController : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Sword") && !invincible)
+        if (collision.gameObject.CompareTag("Sword"))
         {
             collision.gameObject.GetComponent<AudioSource>().Play();
             health -= player.attackDamage;
