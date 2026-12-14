@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -36,6 +37,9 @@ public class PlayerController : MonoBehaviour
     public Sprite HurtDown;
     public Sprite HurtLeft;
     public Sprite HurtRight;
+    public TMP_Text AttackDamageText;
+    public TMP_Text AttackDelayText;
+    public TMP_Text HealthText;
     public Vector2 direction;
 
     private AudioSource audioSource;
@@ -53,6 +57,7 @@ public class PlayerController : MonoBehaviour
             currentHealth--;
             state = State.HURT;
             hurtTimer = 0f;
+            HealthText.text = $"HP: {currentHealth}/{maxHealth}";
         }
     }
 
@@ -60,18 +65,23 @@ public class PlayerController : MonoBehaviour
     {
         maxHealth++;
         currentHealth = maxHealth;
+        HealthText.text = $"HP: {currentHealth}/{maxHealth}";
     }
 
     public void UpgradeAttackDamage()
     {
         attackDamage++;
         currentHealth = maxHealth;
+        AttackDamageText.text = $"Attack Damage: {attackDamage}";
+        HealthText.text = $"HP: {currentHealth}/{maxHealth}";
     }
 
     public void UpgradeAttackSpeed()
     {
         attackDelay -= 0.1f;
         currentHealth = maxHealth;
+        AttackDelayText.text = $"Attack Delay: {attackDelay} Sec.";
+        HealthText.text = $"HP: {currentHealth}/{maxHealth}";
     }
 
     void Attack()

@@ -426350,6 +426350,9 @@ MonoBehaviour:
   HurtDown: {fileID: 606091843943698307, guid: 960c28dce3a62f2418f69ea1615e5e82, type: 3}
   HurtLeft: {fileID: -8828298927613045126, guid: 3748fcd6df704b744aaf101f7fb811a5, type: 3}
   HurtRight: {fileID: -8828298927613045126, guid: 3748fcd6df704b744aaf101f7fb811a5, type: 3}
+  AttackDamageText: {fileID: 794226603}
+  AttackDelayText: {fileID: 2070248820}
+  HealthText: {fileID: 297912470}
   direction: {x: 0, y: 0}
 --- !u!61 &2033955162
 BoxCollider2D:
@@ -426642,7 +426645,7 @@ GameObject:
   - component: {fileID: 2070248821}
   - component: {fileID: 2070248820}
   m_Layer: 5
-  m_Name: Attack Damage Text (1)
+  m_Name: Attack Delay Text
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -426753,7 +426756,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -287.7929, w: 0}
+  m_margin: {x: 0, y: 0, z: -339.31958, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
