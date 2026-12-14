@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class UpgradeChest : MonoBehaviour
 {
+    public GameObject lastArena;
     public PlayerController player;
-    public SpawnTrigger lastArena;
     public Sprite openSprite;
 
     private AudioSource audioSource;
@@ -35,7 +35,11 @@ public class UpgradeChest : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Player") && !opened)
+        if (
+            collision.gameObject.CompareTag("Player")
+            && !opened
+            && (lastArena.transform.childCount == 0 || lastArena == null)
+        )
         {
             Open();
         }
