@@ -20,7 +20,7 @@ public class UpgradeChest : MonoBehaviour
     void Open()
     {
         int rand;
-        rand = Random.Range(1, 3);
+        rand = Random.Range(1, 4);
         switch (rand)
         {
             case 1: player.UpgradeAttackDamage(); break;

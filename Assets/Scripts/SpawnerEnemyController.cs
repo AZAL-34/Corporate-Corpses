@@ -23,8 +23,10 @@ public class SpawnerEnemyController : MonoBehaviour
         int randY = Random.Range(minYSpawn, maxYSpawn);
         transform.position = new Vector3(randX, randY, 0);
         Instantiate(summon, transform);
-        transform.DetachChildren();
-        transform.position = startPos;
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            transform.GetChild(i).gameObject.transform.SetParent(transform.parent);
+        }
     }
 
     void Start()
