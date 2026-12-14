@@ -25,7 +25,6 @@ public class PlayerController : MonoBehaviour
     public float attackDelay;
     public float attackTime;
     public int attackDamage;
-    public int attackReach;
     public int maxHealth;
     public int moveSpeed;
     public Sprite IdleDown;

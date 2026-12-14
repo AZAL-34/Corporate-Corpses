@@ -426338,7 +426338,6 @@ MonoBehaviour:
   attackDelay: 1
   attackTime: 0
   attackDamage: 1
-  attackReach: 0
   maxHealth: 3
   moveSpeed: 5
   IdleDown: {fileID: 1732616325641517799, guid: b94da272ce55e534f8cf1438345682b2, type: 3}
