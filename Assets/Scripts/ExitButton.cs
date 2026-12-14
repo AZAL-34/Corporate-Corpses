@@ -19,7 +19,7 @@ public class ExitButton : MonoBehaviour
         if (menuScript.mouseInExitButton)
         {
             GetComponent<AudioSource>().Play();
-            Application.Quit();
+            Application.Quit(); // exit the game, only works on a build and not in unity itself
         }
     }
 }

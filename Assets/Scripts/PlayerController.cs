@@ -1,6 +1,6 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class PlayerController : MonoBehaviour
 {
@@ -19,7 +19,7 @@ public class PlayerController : MonoBehaviour
     }
 
     public CameraController camera;
-    public ConstantForce2D gravity;
+    public ConstantForce2D gravity; // gravity local to the player
     public Direction directionEnum;
     public GameObject swordPrefab;
     public float attackDelay;
@@ -27,6 +27,8 @@ public class PlayerController : MonoBehaviour
     public int attackDamage;
     public int maxHealth;
     public int moveSpeed;
+
+    // all sprites to use
     public Sprite IdleDown;
     public Sprite IdleLeft;
     public Sprite IdleRight;
@@ -36,9 +38,12 @@ public class PlayerController : MonoBehaviour
     public Sprite HurtDown;
     public Sprite HurtLeft;
     public Sprite HurtRight;
+
+    // UI stat displays
     public TMP_Text AttackDamageText;
     public TMP_Text AttackDelayText;
     public TMP_Text HealthText;
+
     public Vector2 direction;
 
     private AudioSource audioSource;
@@ -53,8 +58,8 @@ public class PlayerController : MonoBehaviour
     {
         if (state != State.HURT)
         {
-            currentHealth--;
-            state = State.HURT;
+            currentHealth--; // reduce health
+            state = State.HURT; // disable movement
             hurtTimer = 0f;
             HealthText.text = $"HP: {currentHealth}/{maxHealth}";
         }
@@ -62,31 +67,31 @@ public class PlayerController : MonoBehaviour
 
     public void UpgradeHealth()
     {
-        maxHealth++;
-        currentHealth = maxHealth;
-        HealthText.text = $"HP: {currentHealth}/{maxHealth}";
+        maxHealth++; // increase max health
+        currentHealth = maxHealth; // heal to full
+        HealthText.text = $"HP: {currentHealth}/{maxHealth}"; // update UI
     }
 
     public void UpgradeAttackDamage()
     {
-        attackDamage++;
-        currentHealth = maxHealth;
-        AttackDamageText.text = $"Attack Damage: {attackDamage}";
-        HealthText.text = $"HP: {currentHealth}/{maxHealth}";
+        attackDamage++; // increase attack damage
+        currentHealth = maxHealth; // heal to full
+        AttackDamageText.text = $"Attack Damage: {attackDamage}"; // update UI
+        HealthText.text = $"HP: {currentHealth}/{maxHealth}"; // update UI
     }
 
     public void UpgradeAttackSpeed()
     {
-        attackDelay -= 0.1f;
-        currentHealth = maxHealth;
-        AttackDelayText.text = $"Attack Delay: {attackDelay} Sec.";
-        HealthText.text = $"HP: {currentHealth}/{maxHealth}";
+        attackDelay -= 0.1f; // decrease attack delay
+        currentHealth = maxHealth; // heal to full
+        AttackDelayText.text = $"Attack Delay: {attackDelay} Sec."; // update UI
+        HealthText.text = $"HP: {currentHealth}/{maxHealth}"; // update UI
     }
 
     void Attack()
     {
-        Instantiate(swordPrefab, transform);
-        transform.DetachChildren();
+        Instantiate(swordPrefab, transform); // create the sword
+        transform.DetachChildren(); // enable sword to move fully independently to the player
         audioSource.Play();
     }
 
@@ -94,10 +99,10 @@ public class PlayerController : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.W))
         {
-            if (state != State.HURT)
+            if (state != State.HURT) // only allow movement if player is not currently being hurt
             {
                 gravity.force = Vector2.zero;
-                transform.Rotate(new Vector3(0, 0, 100) * Time.deltaTime);
+                transform.Rotate(new Vector3(0, 0, 100) * Time.deltaTime); // rotate player anti-clockwise
                 directionEnum = Direction.DOWN;
             }
         }
@@ -106,16 +111,16 @@ public class PlayerController : MonoBehaviour
             if (state != State.HURT)
             {
                 state = State.WALK;
-                direction += Vector2.left;
-                directionEnum = Direction.LEFT;
+                direction += Vector2.left; // this one is used for actual movement
+                directionEnum = Direction.LEFT; // this one is used for upfating the sprite
             }
         }
         if (Input.GetKey(KeyCode.S))
         {
             if (state != State.HURT)
             {
-                gravity.force = Vector2.zero;
-                transform.Rotate(new Vector3(0, 0, -100) * Time.deltaTime);
+                gravity.force = Vector2.zero; // disable gravity
+                transform.Rotate(new Vector3(0, 0, -100) * Time.deltaTime); // rotate player clockwise
                 directionEnum = Direction.DOWN;
             }
         }
@@ -132,7 +137,10 @@ public class PlayerController : MonoBehaviour
         {
             if (state == State.WALK)
             {
-                gravity.force = -transform.up * 9.8f;
+                gravity.force = (
+                    -transform.up // there's no transform.down so transform.up is inverted
+                    * 9.8f // 9.8 is the generally accepted value of earth's gravity
+                );
             }
         }
         if (Input.GetKeyUp(KeyCode.A))
@@ -162,7 +170,7 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    void UpdateSprite()
+    void UpdateSprite() // change player sprite based on state and direction
     {
         if (state == State.IDLE)
         {
@@ -240,8 +248,6 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(hurtTimer);
-        Debug.Log(currentHealth);
         gravity.force = -(transform.up * 9.8f);
         GetInput();
         UpdateSprite();
@@ -276,11 +282,11 @@ public class PlayerController : MonoBehaviour
         {
             CameraTrigger trigger = other.gameObject.GetComponent<CameraTrigger>();
             camera.locked = true;
-            camera.lockpoint = trigger.lockpoint;
+            camera.lockpoint = trigger.lockpoint; // lock the camera to the lockpoint associated with the trigger collided with
         }
         else if (other.gameObject.CompareTag("Camera Unlock"))
         {
-            camera.locked = false;
+            camera.locked = false; // unlock the camera
         }
     }
 }
