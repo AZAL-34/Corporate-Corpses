@@ -112,7 +112,7 @@ public class PlayerController : MonoBehaviour
             {
                 state = State.WALK;
                 direction += Vector2.left; // this one is used for actual movement
-                directionEnum = Direction.LEFT; // this one is used for upfating the sprite
+                directionEnum = Direction.LEFT; // this one is used for updating the sprite
             }
         }
         if (Input.GetKey(KeyCode.S))
