@@ -47,7 +47,7 @@ public class SpawnerEnemyController : MonoBehaviour
         {
             Summon();
             summonTimer = 0f;
-            summonDelay = Random.Range(3, 5); // longer wait for subsequesnt spawns
+            summonDelay = Random.Range(3, 5); // longer wait for subsequent spawns
         }
         if (health <= 0)
         {
