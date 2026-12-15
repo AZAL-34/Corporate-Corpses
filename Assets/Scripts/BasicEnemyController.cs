@@ -61,7 +61,7 @@ public class BasicEnemyController : MonoBehaviour
         if (collision.gameObject.CompareTag("Sword") && !invincible)
         {
             collision.gameObject.GetComponent<AudioSource>().Play();
-            health -= player.attackDamage; // reduce health is attacked when not invincible
+            health -= player.attackDamage; // reduce health if attacked when not invincible
         }
     }
 }
