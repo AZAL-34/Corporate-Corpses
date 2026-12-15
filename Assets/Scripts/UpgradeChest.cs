@@ -1,9 +1,8 @@
-using System.Security.Cryptography.X509Certificates;
 using UnityEngine;
 
 public class UpgradeChest : MonoBehaviour
 {
-    public GameObject lastArena;
+    public GameObject lastArena; // the spawn trigger of the last arena
     public PlayerController player;
     public Sprite openSprite;
 
@@ -20,15 +19,15 @@ public class UpgradeChest : MonoBehaviour
     void Open()
     {
         int rand;
-        rand = Random.Range(1, 4);
+        rand = Random.Range(1, 4); // randomise the stat to upgrade
         switch (rand)
         {
             case 1: player.UpgradeAttackDamage(); break;
             case 2: player.UpgradeAttackSpeed(); break;
             case 3: player.UpgradeHealth(); break;
-            default: Debug.Log("Something's gone wrong here"); break;
+            default: Debug.LogError("Something's gone wrong here"); break;
         }
-        spriteRend.sprite = openSprite;
+        spriteRend.sprite = openSprite; // visually open the chest
         audioSource.Play();
         opened = true;
     }
@@ -37,7 +36,8 @@ public class UpgradeChest : MonoBehaviour
     {
         if (
             collision.gameObject.CompareTag("Player")
-            && !opened
+            && !opened // require the chest to not already be opened
+            // and the previous arena to be cleared (or null)
             && (lastArena.transform.childCount == 0 || lastArena == null)
         )
         {

@@ -4,34 +4,23 @@ public class SupportParticle : MonoBehaviour
 {
     public GameObject target;
 
+    // the support enemy that created the particle
     private SupportEnemyController parent;
     private Rigidbody2D rb;
 
     void Start()
     {
         parent = GetComponentInParent<SupportEnemyController>();
-        if (parent.target == null)
-        {
-            target = GameObject.FindWithTag(parent.targetTag);
-        }
-        else
-        {
-            target = parent.target;
-        }
+        target = parent.target; // get target from the parent
         rb = GetComponent<Rigidbody2D>();
     }
 
     void Update()
     {
-        if (target != null)
-        {
-            transform.LookAt(target.transform.position);
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
+        transform.LookAt(target.transform.position); // face towards the target
+        // move towards the target
         transform.Translate(transform.forward * 30 * Time.deltaTime);
+        // visually reset rotation
         transform.rotation = new Quaternion(0f, 0f, 0f, 0f);
     }
 
@@ -39,6 +28,7 @@ public class SupportParticle : MonoBehaviour
     {
         if (collision.gameObject == target)
         {
+            // set the target to be invincible
             if (target.GetComponent<BasicEnemyController>() != null)
             {
                 target.GetComponent<BasicEnemyController>().invincible = true;
