@@ -32,13 +32,16 @@ public class SupportEnemyController : MonoBehaviour
         }
         if (health <= 0)
         {
-            if (target.GetComponent<BasicEnemyController>() != null)
+            if (target != null)
             {
-                target.GetComponent<BasicEnemyController>().invincible = false;
-            }
-            else if (target.GetComponent<SpawnerEnemyController>() != null)
-            {
-                target.GetComponent<SpawnerEnemyController>().invincible = false;
+                if (target.GetComponent<BasicEnemyController>() != null)
+                {
+                    target.GetComponent<BasicEnemyController>().invincible = false;
+                }
+                else if (target.GetComponent<SpawnerEnemyController>() != null)
+                {
+                    target.GetComponent<SpawnerEnemyController>().invincible = false;
+                }
             }
             Destroy(gameObject);
         }
